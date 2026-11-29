@@ -455,7 +455,33 @@
     "approvedAt": null,
     "by": null
    },
-   "added": "2026-11-10"
+   "added": "2026-11-10",
+   "unpredictable": [
+    {
+     "date": "2026-11-29",
+     "result": "probe pass (CI r46285507484, v2)"
+    },
+    {
+     "date": "2026-11-29",
+     "result": "probe 1/2, flaky (CI r46285511452, main)"
+    },
+    {
+     "date": "2026-11-29",
+     "result": "take fail: run-error Failed to fetch document content at ui://excalidraw/mcp-app.html, no MCP App frame (CI r46288640273)"
+    },
+    {
+     "date": "2026-11-29",
+     "result": "take fail: same ui://excalidraw fetch error (CI r46290232617)"
+    },
+    {
+     "date": "2026-11-29",
+     "result": "probe pass (CI r46290991438)"
+    },
+    {
+     "date": "2026-11-29",
+     "result": "take fail: invalid tool call, unknown tool read_me, no MCP App frame (CI r46291259894)"
+    }
+   ]
   },
   {
    "id": "shared-state",
