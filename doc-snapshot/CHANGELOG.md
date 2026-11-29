@@ -66,3 +66,8 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 - learning: HIGH code, install, structure (+41 / -38)
 - community-frameworks: LOW prose (+1 / -2)
 - build-with-agents: HIGH code, install, structure (+86 / -81)
+
+## 2026-11-29 (, inspector)
+
+- inspector: LOW prose (+1 / -1)
+- (root): LOW prose (+14 / -17)

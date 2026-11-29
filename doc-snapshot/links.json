@@ -1,6 +1,6 @@
 {
  "root": "vue/google-antigravity",
- "savedAt": "2026-11-24",
+ "savedAt": "2026-11-29",
  "pages": {
   "/vue/google-antigravity/build-with-agents": [],
   "/vue/google-antigravity/custom-look-and-feel/slots": [],
@@ -89,6 +89,7 @@
   "/vue/google-antigravity/inspector": [
    "/vue/google-antigravity/AG-UI-Streams",
    "/vue/google-antigravity/agent-config",
+   "/vue/google-antigravity/agentic-protocols/ag-ui",
    "/vue/google-antigravity/backend/copilot-runtime",
    "/vue/google-antigravity/backend/runtime-endpoints",
    "/vue/google-antigravity/frontend-tools",
