@@ -28,12 +28,17 @@ Docs QA harness for CopilotKit + Google Antigravity (vue): https://docs.copilotk
   - **8143**: page agents
   - **8144**: page agents
   - **8145**: page agents
-  - **8146**: page agents
-  - **8147**: page agents
-  - **8148**: page agents
-  - **8149**: page agents
-  - **8164**: page agents
+  - **8146**: page runtime
+  - **8147**: page runtime
+  - **8148**: page runtime
+  - **8149**: page runtime
+  - **8164**: Threads runtime (my-copilot-app/server.threads.ts, Intelligence)
   - **8165**: Gemini key/model pool
 - Keys: `GEMINI_API_KEY`, `GEMINI_POOL_KEYS`, `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
+- `server.antigravity.ts` (HttpAgent → 8141) exists because the rendered Vue quickstart has no Vue steps (FINDINGS #9): harness evidence, the finding stands.
+- The doc's `.env` is never loaded, so `start-all.sh` uses `uv run --env-file .env`. The doc's ports 5173 / 8200 are overridden.
+- `vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.
+- Report rows use the team doc's older Antigravity `status` style (`assignment.json` `report.style`).
+- CI needs `/srv/agents/w1` (the doc's `main.py` hardcodes it): `ci/pre-start.sh`.
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
 - `assignment.json` is the single record per page: status, findings, clip and Loom link, and for a finding clip its doc evidence, Notepad note and level (`finding`).
