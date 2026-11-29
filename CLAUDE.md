@@ -1,26 +1,39 @@
-# Antigravity-vue
+# heap-ntg2: Google Antigravity + vue
 
-Docs QA harness for CopilotKit + Google Antigravity, Vue: https://docs.copilotkit.ai/vue/google-antigravity. One route per doc page, doc code verbatim, one clip per page. The goal is to show doc defects; fixes that hide one are banned. Overview, layout, Run and pipeline: [README.md](README.md).
+<!-- GENERATED from registry.json by 2-shared/qa-kit/registry.py. Do not edit: change the registry entry. -->
+
+Docs QA harness for CopilotKit + Google Antigravity (vue): https://docs.copilotkit.ai/vue/google-antigravity. One route per doc page, doc code verbatim, one clip per page. The goal is to show doc defects; fixes that hide one are banned. Overview: [README.md](README.md).
 
 ## Rules
 
-`.qa/` is the vendored copy of the shared tooling and rules (filled by the sync script; never edit it here).
+`.qa/` is the vendored copy of the shared tooling and rules (written by the sync script; never edit it here). Only the core is always loaded; open the pack for the job at hand.
 
-@.qa/instructions/QA-RULES.md
-@.qa/instructions/AUTORECORDER.md
-@.qa/instructions/VOICE.md
-@.qa/instructions/REVIEW.md
-@.qa/instructions/REPORT.md
+@.qa/rules/CORE.md
+
+- Building or changing a page, probing, findings: [.qa/rules/packs/build.md](.qa/rules/packs/build.md)
+- Recorder actions, evidence, Notepad note: [.qa/rules/packs/clip.md](.qa/rules/packs/clip.md)
+- Narration: [.qa/rules/packs/voice.md](.qa/rules/packs/voice.md)
+- Doc drift and versions: [.qa/rules/packs/drift.md](.qa/rules/packs/drift.md)
+- Report rows: [.qa/rules/packs/report.md](.qa/rules/packs/report.md)
+- Reviewing clips: [.qa/rules/packs/review.md](.qa/rules/packs/review.md)
 
 ## This repo
 
-- Ports (from `start-all.sh`): Vite **5140**, runtime **8140** (`server.antigravity.ts`), own quickstart agent **8141** (`backend/main.py`, `uv`, health at `/health`). Never 3000 / 8000; the doc's 5173 / 8200 are overridden.
-- The repo runs on its own (no Antigravity-react needed). `backend/` is the doc's quickstart agent, copied verbatim via Antigravity-react; only the port is a harness change.
-- The runtime is `server.antigravity.ts` (HttpAgent → 8141) because the rendered quickstart has no Vue steps at all (FINDINGS #9). HARNESS evidence; the finding stands.
-- The doc's `.env` is never loaded by the backend (Antigravity-react FINDINGS #1), so `start-all.sh` uses `uv run --env-file .env`.
-- Keys: `backend/.env` (`GEMINI_API_KEY`). Names in [.env.example](.env.example). Never print or commit them.
-- **The 2026-11-04 clips must be re-recorded**: the old `actions/antigravity.actions.ts` drew red outlines and captions on the page (REVIEW.md: `rerecord`). Use the drag-select + Notepad evidence step (`actions/doc-evidence.ts`).
-- Findings from the 2026-11-04 assignment were logged directly (one-off exception, QA-RULES section 6). New findings are approved by the owner locally.
-- `vite` dev doesn't type-check: `vue-tsc` / `vite build` errors are build-only findings (QA-RULES section 5).
-- Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `record:list`, `doctor`). `autorecorder/core/` is frozen, see `autorecorder/CLAUDE.md`. Clips go to `autorecorder/videos/` (not committed).
-- Report rows use the team doc's older Antigravity `status` style (`assignment.json` `report.style`).
+- GitHub: `MMMustafakamran/heap-ntg2` (branch `main`), peer `copilotkit-antigravity-vue`.
+- Ports (never 3000 / 8000):
+  - **5140**: frontend (Vite)
+  - **8140**: runtime (server.antigravity.ts)
+  - **8141**: own Antigravity quickstart agent (backend/main.py)
+  - **8142**: page agents
+  - **8143**: page agents
+  - **8144**: page agents
+  - **8145**: page agents
+  - **8146**: page agents
+  - **8147**: page agents
+  - **8148**: page agents
+  - **8149**: page agents
+  - **8164**: page agents
+  - **8165**: Gemini key/model pool
+- Keys: `GEMINI_API_KEY`, `GEMINI_POOL_KEYS`, `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
+- Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
+- `assignment.json` is the single record per page: status, findings, clip and Loom link, and for a finding clip its doc evidence, Notepad note and level (`finding`).

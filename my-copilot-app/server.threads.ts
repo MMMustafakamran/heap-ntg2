@@ -1,4 +1,4 @@
-// HARNESS: Threads runtime (port 8154) for the Threads Drawer and Headless Threads pages.
+// HARNESS: Threads runtime (port 8164) for the Threads Drawer and Headless Threads pages.
 // Doc: /vue/google-antigravity/headless-threads, step 1 "server.ts" (verbatim below the HARNESS block).
 // The Threads Drawer page says threads need CopilotKit Intelligence but shows no runtime code, so it
 // uses this runtime too. Key: CPK_INTELLIGENCE_API_KEY from the environment (CI secret), or locally
@@ -49,7 +49,7 @@ const runtime = new CopilotRuntime({
 });
 
 // HARNESS: node server around the runtime (the doc shows none); cors because Vite (5140) is another origin.
-const port = Number(process.env.PORT ?? 8154);
+const port = Number(process.env.PORT ?? 8164); // CHANGED: 8164 (was 8154, clashed with antigravity/react-native)
 createServer(createCopilotNodeListener({ runtime, basePath: "/api/copilotkit", cors: true })).listen(port, () =>
   console.log(`Threads runtime (Intelligence) listening at http://localhost:${port}`),
 );

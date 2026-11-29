@@ -7,14 +7,14 @@ import { type Page } from 'playwright';
 import { type ActionContext, type PageActionHandler, type PageRecordConfig } from '../core/types';
 import { runStandardAction, sendPrompt } from '../core/actions';
 import { sleep } from '../core/overlays/cursor';
-import { type DocEvidence, showFinding } from './doc-evidence';
-import { registerDocEvidence } from '../core/doc-evidence';
-import { glideClick, glideTo } from './glide-click';
+import { FINDING_NOTES, writeFindingNote } from './antigravity.actions';
+import { glideClick, glideTo } from '../core/glide-click';
 import { checkpoint, mark, probeText } from '../core/timeline';
 
 type Demo = (page: Page, config: PageRecordConfig, root: string, ctx: ActionContext) => Promise<void>;
 
-interface NewFinding { evidence: DocEvidence[]; note: string; demo?: Demo }
+/** Doc evidence and Notepad note: the page's `finding` in assignment.json; only the demo is kept here. */
+interface NewFinding { demo?: Demo }
 
 /** Send the prompt, then wait for `text` to show (or give up after `ms`). */
 async function promptAndWaitFor(page: Page, config: PageRecordConfig, text: RegExp, ms: number): Promise<boolean> {
@@ -28,9 +28,6 @@ async function promptAndWaitFor(page: Page, config: PageRecordConfig, text: RegE
 export const NEW_FINDINGS: Record<string, NewFinding> = {
   // FINDINGS.md #30 (review 2026-11-24: the page's own test fails, 2 CI runs)
   'shared-state-rendering': {
-    evidence: [
-      { text: 'Ask the agent to mark the prototype item as done.', caption: "the page's test step needs an agent tool that writes items; none is given" },
-    ],
     // The doc's check is data-done on the item (not styled, so read it): the reply alone can claim success.
     demo: async (page, config, root, ctx) => {
       await runStandardAction(page, config, root, ctx);
@@ -41,40 +38,24 @@ export const NEW_FINDINGS: Record<string, NewFinding> = {
       await glideTo(page, item, 2500).catch(() => {});
       if (done !== 'true') ctx.fail(`prototype item still data-done=${done} after the agent turn`);
     },
-    note: [
-      "page says ask the agent to mark the prototype item as done and data-done flips to true on the canvas",
-      "agent answers but the prototype item never flips,data-done stays false",
-      "page has no backend code at all,the shared state agent it relies on only has set_notes",
-      "nothing writes items so u have to guess the tool urself",
-    ].join('\n'),
   },
   // FINDINGS.md #47 (re-audit 2026-11-20: blocker is the missing Vue delegation log; httpx / _common are minor)
   subagents: {
-    evidence: [
-      { text: 'On the frontend, the delegation log is a reactive render of the', caption: 'no Vue frontend code for the delegation log' },
-    ],
     // The supervisor delegates to three sub-agents before it answers: give it two minutes.
     demo: async (page, config, _root, ctx) => {
       if (!(await promptAndWaitFor(page, config, /scatter|Rayleigh|wavelength/i, 120000))) ctx.fail('The supervisor never replied');
     },
-    note: [
-      "page says the frontend shows a live delegation log of the sub agents",
-      "supervisor replies but theres no delegation log anywhere",
-      "the log section has no code and the only one given,code tab and showcase,is react tsx",
-      "no vue version so a vue app cant render the log",
-    ].join('\n'),
   },
 };
 
-// Each finding's doc evidence is highlighted in the doc step (before the IDE), not after the demo.
-registerDocEvidence(Object.fromEntries(Object.entries(NEW_FINDINGS).map(([id, f]) => [id, f.evidence])));
+// Each finding's doc evidence is highlighted in the doc step (before the IDE): registered in antigravity.actions.ts.
 
 export const runNewFindingAction: PageActionHandler = async (page, config, root, ctx) => {
   const f = NEW_FINDINGS[config.id];
   try {
     await (f.demo ?? runStandardAction)(page, config, root, ctx);
   } finally {
-    await showFinding(page, config, f.evidence, f.note);
+    await writeFindingNote(page, FINDING_NOTES[config.id], `finding-${config.id}.txt`);
   }
 };
 
@@ -118,7 +99,7 @@ export const runHitlAction: PageActionHandler = async (page, config, _root, ctx)
 
 // ---------------------------------------------------------------------------------------------
 // Threads pages, tested with the CopilotKit Intelligence key (2026-11-10). Runtime:
-// my-copilot-app/server.threads.ts on 8154 (the headless page's server.ts). Threads are per user
+// my-copilot-app/server.threads.ts on 8164 (the headless page's server.ts). Threads are per user
 // and persist between runs, so older rows can already be listed.
 // ---------------------------------------------------------------------------------------------
 const DRAWER_ROW = 'copilotkit-threads-drawer li[role="option"][data-thread-id]';

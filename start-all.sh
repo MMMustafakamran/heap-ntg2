@@ -3,7 +3,8 @@
 #   8141 own Antigravity quickstart agent (backend/main.py; React quickstart: 8000)
 #   8140 runtime server.antigravity.ts (HttpAgent -> :8141); the Vue quickstart registers only a BuiltInAgent,
 #        never an Antigravity agent (FINDINGS.md #9). Doc: 8200.
-#   8155 Gemini key/model pool (tools/gemini_pool.py, OpenAI fallback) when GOOGLE_GEMINI_BASE_URL points at it
+#   8164 Threads runtime (server.threads.ts)
+#   8165 Gemini key/model pool (tools/gemini_pool.py, OpenAI fallback) when GOOGLE_GEMINI_BASE_URL points at it
 #   5140 Vite (doc: 5173)
 # Override the agent URL with AGENT_URL. Key: backend/.env (see .env.example). The backend uses
 # --env-file because the doc's .env is never loaded (Antigravity-react FINDINGS.md #1).
@@ -14,10 +15,11 @@ mkdir -p logs
 PTYRUN="node $(pwd)/.qa/tools/ptyrun.cjs"
 : "${AGENT_URL:=http://localhost:8141}"
 
-# HARNESS: Gemini pool on 8155 (copied from the google-adk repo). Keys: GEMINI_POOL_KEYS / GEMINI_POOL_KEYFILES, OpenAI as last-resort fallback;
-# CI writes GOOGLE_GEMINI_BASE_URL=http://localhost:8155 into backend/.env so google-genai goes through it.
+# HARNESS: Gemini pool on 8165 (copied from the google-adk repo). Keys: GEMINI_POOL_KEYS / GEMINI_POOL_KEYFILES, OpenAI as last-resort fallback;
+# CI writes GOOGLE_GEMINI_BASE_URL=http://localhost:8165 into backend/.env so google-genai goes through it.
 # --with httpx: the pool needs httpx, the doc's backend install doesn't have it.
-(cd backend && PORT=8155 $PTYRUN ../logs/gemini-pool-8155.log --name "uv run python ../tools/gemini_pool.py" -- uv run --with httpx python ../tools/gemini_pool.py) &
+# CHANGED: pool port 8165 (was 8155, clashed with antigravity/react-native).
+(cd backend && PORT=8165 $PTYRUN ../logs/gemini-pool-8165.log --name "uv run python ../tools/gemini_pool.py" -- uv run --with httpx python ../tools/gemini_pool.py) &
 
 # 1. agent backend
 (cd backend && $PTYRUN ../logs/backend-8141.log --name "uv run uvicorn main:app --port 8141" -- uv run --env-file .env uvicorn main:app --port 8141) &
@@ -42,7 +44,7 @@ cd my-copilot-app
 (PORT=8147 $PTYRUN ../logs/runtime-8147.log --name "npx tsx server.v2.ts" -- npx tsx server.v2.ts) &  # HARNESS: V2 runtime
 (PORT=8148 $PTYRUN ../logs/runtime-8148.log --name "npx tsx server.v3.ts" -- npx tsx server.v3.ts) &  # HARNESS: V3 runtime
 (PORT=8149 $PTYRUN ../logs/runtime-8149.log --name "npx tsx server.v4.ts" -- npx tsx server.v4.ts) &  # HARNESS: V4 runtime
-(PORT=8154 $PTYRUN ../logs/runtime-8154.log --name "npx tsx server.threads.ts" -- npx tsx server.threads.ts) &  # HARNESS: Threads runtime with CopilotKitIntelligence (needs CPK_INTELLIGENCE_API_KEY: env, or my-copilot-app/.env.intelligence)
+(PORT=8164 $PTYRUN ../logs/runtime-8164.log --name "npx tsx server.threads.ts" -- npx tsx server.threads.ts) &  # CHANGED: port 8164 (was 8154, clashed with antigravity/react-native). HARNESS: Threads runtime with CopilotKitIntelligence (needs CPK_INTELLIGENCE_API_KEY: env, or my-copilot-app/.env.intelligence)
 (PORT=8140 AGENT_URL="$AGENT_URL" $PTYRUN ../logs/runtime-8140.log --name "npx tsx server.antigravity.ts" -- npx tsx server.antigravity.ts) &
 ($PTYRUN ../logs/vite-5140.log --name "npm run dev" -- npm run dev) &
 wait

@@ -1,7 +1,7 @@
 import { type PageActionHandler } from '../core/types';
 import { sendPrompt, waitForAgentResponseCompletion } from '../core/actions';
 import { sleep } from '../core/overlays/cursor';
-import { glideTo } from './glide-click';
+import { glideTo } from '../core/glide-click';
 
 /** Vue Frontend Tools: the agent calls filter_incidents and "Current filter" changes. */
 export const runVueFrontendToolsAction: PageActionHandler = async (page, config, _root, ctx) => {
@@ -21,33 +21,37 @@ export const runVueFrontendToolsAction: PageActionHandler = async (page, config,
   await sleep(1500);
 };
 
+import { type Page } from 'playwright';
 import { runStandardAction } from '../core/actions';
-import { type DocEvidence, showFinding } from './doc-evidence';
 import { registerDocEvidence } from '../core/doc-evidence';
+import { loadFindings } from '../core/findings';
+import { mark } from '../core/timeline';
+import { voiceGate } from '../core/voice';
+import { closeNotepad, openNotepad, typeInNotepad } from '../core/overlays/notepad';
+import { humanizeNote } from '../core/overlays/note-style';
 
-export const FINDING_EVIDENCE: Record<string, DocEvidence[]> = {
-  // FINDINGS.md #9 (texts checked on the rendered page 2026-11-18)
-  quickstart: [
-    { text: "use your framework's quickstart for the runtime wiring so", caption: 'The Antigravity Vue quickstart sends agent owners to their framework quickstart, i.e. this page' },
-    { text: 'default: new BuiltInAgent({', caption: 'The only runtime on the page registers BuiltInAgent (OpenAI), no Antigravity agent' },
-  ],
-};
-// Highlighted in the doc step (before the IDE). This repo has no level-2 (KNOWN_ISSUE) pages, so no skip list.
-registerDocEvidence(FINDING_EVIDENCE);
+// Each finding's doc evidence and Notepad note sit on its page in assignment.json (`finding`).
+export const { FINDING_NOTES, FINDING_EVIDENCE, KNOWN_ISSUE } = loadFindings();
+// Highlighted in the doc step (before the IDE). This repo has no level-2 (KNOWN_ISSUE) pages today.
+registerDocEvidence(FINDING_EVIDENCE, { skip: KNOWN_ISSUE });
 
-/** Finding clips end with the finding typed into Notepad (REPOS.md Rule 6). */
-const QUICKSTART_FINDING = [
-  "antigravity vue quickstart should hook a vue app up to an antigravity agent",
-  "it only wires copilotkits own builtinagent with an openai model",
-  "no step connects an antigravity agent,no backend no pip install no httpagent",
-  "and the callout says if u already have an agent use ur frameworks quickstart,thats this page",
-  "so i had to wire the antigravity agent into the runtime myself",
-].join('\n');
+const TYPING = { charDelayMs: 34, jitter: 0.65, thinkChance: 0.05 };
+
+/** Finding clips end with the finding pasted into Notepad (humanized), with timeline marks. */
+export async function writeFindingNote(page: Page, note: string | undefined, fileName: string): Promise<void> {
+  if (!note) return;
+  await voiceGate('notepad');
+  mark('notepad');
+  await openNotepad(page, fileName);
+  await typeInNotepad(page, humanizeNote(note), TYPING);
+  await closeNotepad(page, 4000);
+  mark('notepad-closed');
+}
 
 export const runVueQuickstartAction: PageActionHandler = async (page, config, root, ctx) => {
   try {
     await runStandardAction(page, config, root, ctx);
   } finally {
-    await showFinding(page, config, FINDING_EVIDENCE[config.id], QUICKSTART_FINDING, 'finding-vue-quickstart.txt');
+    await writeFindingNote(page, FINDING_NOTES[config.id], 'finding-vue-quickstart.txt');
   }
 };
