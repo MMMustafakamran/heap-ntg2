@@ -1,0 +1,9 @@
+{
+ "text": "And the item never flips to done, whatever the agent says.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 5.062,
+ "file": "23931d58adef775ae8d5c551b59bbbe7.mp3",
+ "clip": "ANTIGRAVITY-vue-04-SharedStateRendering",
+ "at": "result"
+}

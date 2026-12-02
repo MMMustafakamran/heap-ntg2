@@ -3,35 +3,47 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the quickstart page for Vue with Google Antigravity, and I'm reporting a problem on this page."
+   "text": "Ok so this is the Vue quickstart for Google Antigravity, and there's a problem I want to show."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, it says if you have an agent, use your framework's quickstart, but this is the Antigravity quickstart."
+   "text": "This says if you have an agent, go use your framework's quickstart, but umm, that's this page."
   },
   {
    "at": "evidence#2",
-   "text": "And the only runtime here registers the built in agent, uh, nothing for Antigravity."
+   "text": "And the only runtime here registers CopilotKit's built in agent, nothing for Antigravity."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Here's the Vue app, the doc's code copied in."
   },
   {
-   "at": "+",
-   "text": "This part wasn't on the page, the Antigravity agent in the runtime, so I added it myself."
+   "at": "added",
+   "text": "This bit hooking the Antigravity agent into the runtime isn't on the page, I had to write it."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The chat replies, but only because I wired the Antigravity agent in myself."
+   "text": "Ok, let's run it."
+  },
+  {
+   "at": "action",
+   "text": "I'm sending it a quick message."
+  },
+  {
+   "at": "sent",
+   "text": "Let's see, it's thinking."
+  },
+  {
+   "at": "result",
+   "text": "It does answer, but only because of the agent wiring I added myself."
   },
   {
    "at": "notepad",
-   "text": "So basically, it only wires CopilotKit's own built in agent, there's no step that connects an Antigravity agent, so you have to guess it."
+   "text": "So the quickstart should connect a Vue app to Antigravity, it only sets up the built in agent, and the Antigravity part you have to guess."
   },
   {
    "at": "+",
-   "text": "So yeah, kindly check this and fix it."
+   "text": "So, uh, that needs looking at, thanks."
   }
  ],
  "page": "quickstart"

@@ -1,0 +1,9 @@
+{
+ "text": "I'm asking it why the sky is blue, so it hands off to the sub agents.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 4.969,
+ "file": "11e320df255240d8737993f7caa76367.mp3",
+ "clip": "ANTIGRAVITY-vue-20-SubAgents",
+ "at": "action"
+}

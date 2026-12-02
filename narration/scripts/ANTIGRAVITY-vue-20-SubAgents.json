@@ -3,35 +3,47 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the sub agents page for Vue with Google Antigravity, and I'm reporting a problem on this page."
+   "text": "So this one's the Sub-Agents page, Google Antigravity on Vue, and I'm reporting an issue."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, the delegation log section says the frontend renders it, but there's no Vue code for it."
+   "text": "It says the frontend renders a live delegation log, but there's no Vue code for it."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "Here's the project, with the page's code in it."
   },
   {
    "at": "added",
-   "text": "This part, the agents common file the sub agents code imports, wasn't on the page, so I added it from the showcase."
+   "text": "This common file the sub agents import isn't on the page, I copied it from the showcase."
   },
   {
    "at": "added#2",
-   "text": "And this part, umm, the Vue page itself, the doc gives no Vue code for it, so I just put in a plain chat."
+   "text": "And since there's no Vue code for the log, this is just a plain chat page I set up."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. It should show a delegation log, the supervisor replies, but uh, there's no log anywhere."
+   "text": "Ok, let's start it."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking it why the sky is blue, so it hands off to the sub agents."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, this one takes a while."
+  },
+  {
+   "at": "result",
+   "text": "The supervisor does answer, but there's no delegation log anywhere."
   },
   {
    "at": "notepad",
-   "text": "So basically, the only frontend code for the log is the React one in the code tab and the showcase, there's no Vue version, so a Vue app can't show the log."
+   "text": "So the page promises a live log of the sub agents, but its only frontend code is React, so a Vue app has nothing to show it with."
   },
   {
    "at": "+",
-   "text": "So kindly look into this and get it fixed."
+   "text": "Anyway, umm, could you look into it?"
   }
  ],
  "page": "subagents"

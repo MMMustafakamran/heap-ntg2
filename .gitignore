@@ -8,6 +8,7 @@ __pycache__/
 .env.*
 !.env.example
 logs/
+ci-logs/
 *.log
 autorecorder/videos/
 autorecorder/test-results/

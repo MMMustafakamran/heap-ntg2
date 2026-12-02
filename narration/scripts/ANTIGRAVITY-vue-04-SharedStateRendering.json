@@ -3,27 +3,39 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the render agent state in your app page for Vue with Google Antigravity, and I'm reporting a problem on this page."
+   "text": "Alright, this is render agent state in your app, Vue with Google Antigravity, and it's not working right."
   },
   {
    "at": "evidence",
-   "text": "So this is the problem, umm, it says ask the agent to mark the prototype item as done, but the page never gives an agent that can do that."
+   "text": "The page says ask the agent to mark the prototype item as done."
   },
   {
    "at": "ide",
-   "text": "This is my project, I've implemented the exact code from the doc."
+   "text": "So this is my project, the page's frontend copied in as is."
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The prototype item should flip to done on the canvas, but uh, whatever the agent replies, the item never changes."
+   "text": "Let's try it."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking it to mark the prototype item done."
+  },
+  {
+   "at": "sent",
+   "text": "Ok, it's thinking about it."
+  },
+  {
+   "at": "result",
+   "text": "And the item never flips to done, whatever the agent says."
   },
   {
    "at": "notepad",
-   "text": "So basically, the page has no backend code, and the shared state agent it leans on can only save notes, so the items never update."
+   "text": "So the item should update on the canvas, it doesn't, and the page gives no backend tool that can change the items, only one for notes."
   },
   {
    "at": "+",
-   "text": "Alright, that's the issue, kindly sort it out."
+   "text": "That's what I found, please take a look."
   }
  ],
  "page": "shared-state-rendering"

@@ -10,6 +10,7 @@ import { sleep } from '../core/overlays/cursor';
 import { FINDING_NOTES, writeFindingNote } from './antigravity.actions';
 import { glideClick, glideTo } from '../core/glide-click';
 import { checkpoint, mark, probeText } from '../core/timeline';
+import { voiceGate } from '../core/voice';
 
 type Demo = (page: Page, config: PageRecordConfig, root: string, ctx: ActionContext) => Promise<void>;
 
@@ -21,6 +22,8 @@ async function promptAndWaitFor(page: Page, config: PageRecordConfig, text: RegE
   await sendPrompt(page, config.prompt, { timeoutMs: 15000 });
   const el = page.getByText(text).first();
   const ok = await el.waitFor({ state: 'visible', timeout: ms }).then(() => true).catch(() => false);
+  await voiceGate('result');
+  mark('result');
   if (ok) await glideTo(page, el, 3000);
   return ok;
 }
