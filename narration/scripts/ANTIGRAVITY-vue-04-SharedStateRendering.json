@@ -3,39 +3,27 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Alright, this is render agent state in your app, Vue with Google Antigravity, and it's not working right."
+   "text": "So this is Render Agent State in Your App, for Antigravity on Vue."
   },
   {
    "at": "evidence",
-   "text": "The page says ask the agent to mark the prototype item as done."
+   "text": "Here it says if the backend owns the state, set it up in the shared state setup, but no backend code is on this page."
   },
   {
-   "at": "ide",
-   "text": "So this is my project, the page's frontend copied in as is."
-  },
-  {
-   "at": "demo",
-   "text": "Let's try it."
-  },
-  {
-   "at": "action",
-   "text": "I'm asking it to mark the prototype item done."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, it's thinking about it."
-  },
-  {
-   "at": "result",
-   "text": "And the item never flips to done, whatever the agent says."
-  },
-  {
-   "at": "notepad",
-   "text": "So the item should update on the canvas, it doesn't, and the page gives no backend tool that can change the items, only one for notes."
+   "at": "evidence#2",
+   "text": "And this test step needs the agent to mark an item done, and no tool that writes items is given anywhere."
   },
   {
    "at": "+",
-   "text": "That's what I found, please take a look."
+   "text": "So the agent half of this, you'd be guessing, the canvas has nothing to show."
+  },
+  {
+   "at": "notepad",
+   "text": "Frontend's here, but whatever writes the items, umm, isn't."
+  },
+  {
+   "at": "+",
+   "text": "That's what I wanted to flag."
   }
  ],
  "page": "shared-state-rendering"

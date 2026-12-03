@@ -3,47 +3,23 @@
  "segments": [
   {
    "at": "doc",
-   "text": "So this one's the Sub-Agents page, Google Antigravity on Vue, and I'm reporting an issue."
+   "text": "Ok, here's Sub-Agents for Antigravity, Vue version."
   },
   {
    "at": "evidence",
-   "text": "It says the frontend renders a live delegation log, but there's no Vue code for it."
-  },
-  {
-   "at": "ide",
-   "text": "Here's the project, with the page's code in it."
-  },
-  {
-   "at": "added",
-   "text": "This common file the sub agents import isn't on the page, I copied it from the showcase."
-  },
-  {
-   "at": "added#2",
-   "text": "And since there's no Vue code for the log, this is just a plain chat page I set up."
-  },
-  {
-   "at": "demo",
-   "text": "Ok, let's start it."
-  },
-  {
-   "at": "action",
-   "text": "I'm asking it why the sky is blue, so it hands off to the sub agents."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, this one takes a while."
-  },
-  {
-   "at": "result",
-   "text": "The supervisor does answer, but there's no delegation log anywhere."
-  },
-  {
-   "at": "notepad",
-   "text": "So the page promises a live log of the sub agents, but its only frontend code is React, so a Vue app has nothing to show it with."
+   "text": "This is where the delegation log should be, and it's a sentence, no Vue code. The only code for it is React."
   },
   {
    "at": "+",
-   "text": "Anyway, umm, could you look into it?"
+   "text": "So a Vue app has nothing to render the log with, and that's the main feature here."
+  },
+  {
+   "at": "notepad",
+   "text": "Short of it, the log only exists in React."
+  },
+  {
+   "at": "+",
+   "text": "Have a look, thanks."
   }
  ],
  "page": "subagents"

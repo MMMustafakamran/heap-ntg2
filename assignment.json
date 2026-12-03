@@ -552,15 +552,19 @@
     "level": 1,
     "evidence": [
      {
+      "text": "define it in the shared-state setup for that framework",
+      "caption": "points at a backend setup the page never gives; no backend code on the page"
+     },
+     {
       "text": "Ask the agent to mark the prototype item as done.",
       "caption": "the page's test step needs an agent tool that writes items; none is given"
      }
     ],
     "note": [
-     "page says ask the agent to mark the prototype item as done and data-done flips to true on the canvas",
-     "agent answers but the prototype item never flips,data-done stays false",
-     "page has no backend code at all,the shared state agent it relies on only has set_notes",
-     "nothing writes items so u have to guess the tool urself"
+     "page says ask the agent to mark the prototype item as done and data-done flips to true",
+     "page has no backend code at all",
+     "the shared state agent it points to only has set_notes,nothing writes items",
+     "so u have to guess the tool urself"
     ]
    }
   },
@@ -796,8 +800,7 @@
     ],
     "note": [
      "page says the frontend shows a live delegation log of the sub agents",
-     "supervisor replies but theres no delegation log anywhere",
-     "the log section has no code and the only one given,code tab and showcase,is react tsx",
+     "the log section has no code,the only one given in the code tab and showcase is react tsx",
      "no vue version so a vue app cant render the log"
     ]
    }
