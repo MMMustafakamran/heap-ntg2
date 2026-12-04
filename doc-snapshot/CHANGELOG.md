@@ -69,5 +69,9 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 
 ## 2026-11-29 (, inspector)
 
+## 2026-12-04 (quickstart)
+
+- quickstart: LOW prose (+1 / -1)
+
 - inspector: LOW prose (+1 / -1)
 - (root): LOW prose (+14 / -17)
